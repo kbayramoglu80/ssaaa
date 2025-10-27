@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim - Paron Teknoloji</title>
+    <meta name="description" content="Paron Teknoloji ile iletişime geçin. Dijital dönüşüm danışmanlığı için uzman ekibimizle görüşün.">
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .contact-item i {
+            font-size: 1.5rem;
+            color: #2563eb;
+            width: 30px;
+            text-align: center;
+        }
+        
+        .contact-item div h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+        }
+        
+        .contact-item div p {
+            color: #64748b;
+            margin: 0;
+        }
+        
+        .contact-form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .map-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: #2563eb;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        
+        .social-link.whatsapp {
+            background: #25d366;
+        }
+        
+        .social-link.whatsapp:hover {
+            background: #20c55a;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+        
+        .form-message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .form-message.success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+        
+        .form-message.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="nav-logo">
+                    <img src="resimler/Paron-Logo-Guncel1-Photoroom.png" alt="Paron Teknoloji">
+                </a>
+
+                <ul class="nav-menu" id="navMenu">
+                    <li class="dropdown">
+                        <a href="hizmetler.html">Hizmetlerimiz <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="efatura.html">e-Fatura & e-Arşiv</a>
+                            <a href="eimza.html">e-İmza ve Mali Mühür</a>
+                            <a href="kep.html">KEP (Kayıtlı Elektronik Posta)</a>
+                            <a href="edefter.html">e-Defter ve Saklama</a>
+                            <a href="muhasebe.html">Muhasebe Çözümleri</a>
+                            <a href="yazilim.html">Yazılım Geliştirme</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" onclick="return false;">Hakkımızda <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="biz-kimiz.html">Biz Kimiz?</a>
+                            <a href="vizyon-misyon.html">Vizyon / Misyon</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="sss.html">S.S.S. <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="sss.html#efatura">e-Fatura & e-Arşiv</a>
+                            <a href="sss.html#eimza">e-İmza ve Mali Mühür</a>
+                            <a href="sss.html#kep">KEP İK</a>
+                            <a href="sss.html#edefter">e-Defter ve Saklama</a>
+                            <a href="sss.html#fatura-tasarimi">Fatura Tasarımı</a>
+                        </div>
+                    </li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                    <li><a href="https://app.gembilisim.com/auth/login" target="_blank" class="portal-btn">Portal Giriş <i class="fas fa-arrow-right"></i></a></li>
+                </ul>
+
+                <!-- Hamburger Menu Button -->
+                <button class="hamburger-btn" id="hamburgerBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div style="color: var(--primary-green); font-weight: bold; font-size: 1.2rem;">PARON</div>
+            <button class="mobile-menu-close" id="mobileClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="mobile-menu-links">
+            <div class="mobile-dropdown">
+                <button class="mobile-dropdown-toggle">
+                    Hizmetlerimiz <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="mobile-dropdown-content">
+                    <a href="efatura.html">e-Fatura & e-Arşiv</a>
+                    <a href="eimza.html">e-İmza ve Mali Mühür</a>
+                    <a href="kep.html">KEP (Kayıtlı Elektronik Posta)</a>
+                    <a href="edefter.html">e-Defter ve Saklama</a>
+                    <a href="muhasebe.html">Muhasebe Çözümleri</a>
+                    <a href="yazilim.html">Yazılım Geliştirme</a>
+                </div>
+            </div>
+
+            <div class="mobile-dropdown">
+                <button class="mobile-dropdown-toggle">
+                    Hakkımızda <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="mobile-dropdown-content">
+                    <a href="biz-kimiz.html">Biz Kimiz?</a>
+                    <a href="vizyon-misyon.html">Vizyon / Misyon</a>
+                </div>
+            </div>
+
+            <div class="mobile-dropdown">
+                <button class="mobile-dropdown-toggle">
+                    S.S.S. <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="mobile-dropdown-content">
+                    <a href="sss.html#efatura">e-Fatura & e-Arşiv</a>
+                    <a href="sss.html#eimza">e-İmza ve Mali Mühür</a>
+                    <a href="sss.html#kep">KEP İK</a>
+                    <a href="sss.html#edefter">e-Defter ve Saklama</a>
+                    <a href="sss.html#fatura-tasarimi">Fatura Tasarımı</a>
+                </div>
+            </div>
+
+            <a href="iletisim.html">İletişim</a>
+            <a href="https://app.gembilisim.com/auth/login" target="_blank"
+                style="background: var(--primary-green); color: white; margin: 10px 20px; text-align: center; border-radius: 8px;">Portal
+                Giriş</a>
+        </div>
+    </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>İletişim</h1>
+            <p>Dijital dönüşüm yolculuğunuzda yanınızdayız</p>
+            <div class="breadcrumb">
+                <a href="index.html">Ana Sayfa</a> / İletişim
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="content-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Info -->
+                <div>
+                    <h2>İletişim Bilgileri</h2>
+                    <p class="mb-2">Uzman ekibimizle iletişime geçin. Size en uygun dijital çözümü birlikte belirleyelim.</p>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Telefon</h4>
+                                <p>0 543 336 77 89</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>E-posta</h4>
+                                <p>bilgi@paronteknoloji.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Adres</h4>
+                                <p>Akşemsettin Mah. Akşemsettin Cad. No:30<br>Fatih/İstanbul</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Çalışma Saatleri</h4>
+                                <p>Pazartesi - Cuma: 09:00 - 18:00<br>Cumartesi: 09:00 - 14:00</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="https://wa.me/905433367789" class="social-link whatsapp" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="mailto:bilgi@paronteknoloji.com" class="social-link">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="tel:+905433367789" class="social-link">
+                            <i class="fas fa-phone"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div>
+                    <div class="contact-form-container">
+                        <h2>Bize Yazın</h2>
+                        <p class="mb-2">Formu doldurun, en kısa sürede size dönüş yapalım.</p>
+                        
+                        <form class="contact-form" id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Ad Soyad *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">E-posta *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Telefon *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="company">Şirket Adı</label>
+                                <input type="text" id="company" name="company">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="service">İlgilendiğiniz Hizmet</label>
+                                <select id="service" name="service">
+                                    <option value="">Seçiniz...</option>
+                                    <option value="e-fatura">e-Fatura</option>
+                                    <option value="e-imza">e-İmza</option>
+                                    <option value="mali-muhur">Mali Mühür</option>
+                                    <option value="kep">KEP</option>
+                                    <option value="e-defter">e-Defter</option>
+                                    <option value="muhasebe">Muhasebe Çözümleri</option>
+                                    <option value="yazilim">Yazılım Geliştirme</option>
+                                    <option value="diger">Diğer</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject">Konu</label>
+                                <input type="text" id="subject" name="subject" placeholder="Mesajınızın konusu">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Mesajınız *</label>
+                                <textarea id="message" name="message" required placeholder="Lütfen ihtiyaçlarınızı detaylı olarak belirtiniz..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-success" style="width: 100%;">Mesaj Gönder</button>
+                        </form>
+
+                        <div id="formMessage" class="form-message" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map -->
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3009.7234567890123!2d28.9456789!3d41.0234567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab5b6c5e0a4a1%3A0x9876543210987654!2sAk%C5%9Femsettin%20Mah.%2C%20Ak%C5%9Femsettin%20Cad.%20No%3A30%2C%20Fatih%2F%C4%B0stanbul!5e0!3m2!1str!2str!4v1640995200000"
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Contact Page Section -->
+    <section class="content-section alternate">
+        <div class="container">
+            <h2 class="section-title">İletişim Sayfamız Hakkında</h2>
+            <div class="text-center" style="max-width: 800px; margin: 0 auto;">
+                <p style="font-size: 1.1rem; line-height: 1.8; color: #64748b; margin-bottom: 2rem;">
+                    Paron Teknoloji olarak, dijital dönüşüm süreçlerinde yanınızdayız. Bu iletişim sayfası üzerinden bize ulaşabilir, başta e-Fatura olmak üzere e-Arşiv, e-Defter, e-İmza, KEP ve benzeri tüm elektronik belge çözümlerimiz hakkında detaylı bilgi talep edebilirsiniz. Müşterilerimizle doğrudan temas kurarak, ihtiyaçlarına uygun çözümler sunmaya özen gösteriyoruz.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Most Requested Services Section -->
+    <section class="content-section">
+        <div class="container">
+            <h2 class="section-title">En Çok Gelen Talepler</h2>
+            <div class="service-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                <div class="service-card" style="text-align: center; padding: 2rem; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 16px; transition: all 0.3s ease;">
+                    <div style="background: linear-gradient(135deg, #22c55e, #16a34a); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem;">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <h3 style="color: #1e293b; font-size: 1.2rem; margin-bottom: 1rem;">e-Fatura Geçiş Danışmanlığı</h3>
+                    <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6;">e-Fatura sistemine geçiş sürecinde rehberlik ve danışmanlık hizmeti</p>
+                </div>
+
+                <div class="service-card" style="text-align: center; padding: 2rem; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 16px; transition: all 0.3s ease;">
+                    <div style="background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem;">
+                        <i class="fas fa-signature"></i>
+                    </div>
+                    <h3 style="color: #1e293b; font-size: 1.2rem; margin-bottom: 1rem;">e-İmza/Mali Mühür Başvuru Süreci</h3>
+                    <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6;">e-İmza ve mali mühür başvuru süreçlerinde destek ve yönlendirme</p>
+                </div>
+
+                <div class="service-card" style="text-align: center; padding: 2rem; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 16px; transition: all 0.3s ease;">
+                    <div style="background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem;">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 style="color: #1e293b; font-size: 1.2rem; margin-bottom: 1rem;">e-Defter Saklama ve GİB Onay Süreçleri</h3>
+                    <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6;">e-Defter oluşturma, saklama ve GİB onay süreçlerinde teknik destek</p>
+                </div>
+
+                <div class="service-card" style="text-align: center; padding: 2rem; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 16px; transition: all 0.3s ease;">
+                    <div style="background: linear-gradient(135deg, #f59e0b, #d97706); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem;">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 style="color: #1e293b; font-size: 1.2rem; margin-bottom: 1rem;">ERP Program Entegrasyonu Hakkında Destek</h3>
+                    <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6;">Mevcut ERP sistemlerinizle entegrasyon süreçlerinde teknik destek</p>
+                </div>
+
+                <div class="service-card" style="text-align: center; padding: 2rem; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 16px; transition: all 0.3s ease;">
+                    <div style="background: linear-gradient(135deg, #ef4444, #dc2626); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem;">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3 style="color: #1e293b; font-size: 1.2rem; margin-bottom: 1rem;">Form Üzerinden Gönderilen Taleplerin Durumu</h3>
+                    <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6;">Başvuru ve talep durumlarınızı takip etme konusunda bilgilendirme</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+    <!-- CTA Section -->
+    <section class="content-section">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Hemen İletişime Geçin</h2>
+                <p class="section-subtitle">Dijital dönüşüm yolculuğunuza bugün başlayın</p>
+                <div class="mt-3">
+                    <a href="https://wa.me/905433367789" class="btn btn-success" style="margin-right: 1rem;" target="_blank">
+                        <i class="fab fa-whatsapp"></i> WhatsApp'tan Yaz
+                    </a>
+                    <a href="tel:+905433367789" class="btn btn-secondary">
+                        <i class="fas fa-phone"></i> Hemen Ara
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Hizmetler</h4>
+                    <ul>
+                        <li><a href="efatura.html">e-Fatura</a></li>
+                        <li><a href="eimza.html">e-İmza</a></li>
+                        <li><a href="kep.html">KEP</a></li>
+                        <li><a href="edefter.html">e-Defter</a></li>
+                        <li><a href="muhasebe.html">Muhasebe Çözümleri</a></li>
+                        <li><a href="yazilim.html">Yazılım Geliştirme</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Hızlı Menü</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li class="dropdown">
+                        <a href="hakkimizda.html">Hakkımızda <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="biz-kimiz.html"><i class="fas fa-users"></i> Biz Kimiz?</a>
+                            <a href="vizyon-misyon.html"><i class="fas fa-eye"></i> Vizyon / Misyon</a>
+                            <a href="degerlerimiz.html"><i class="fas fa-heart"></i> Değerlerimiz</a>
+                        </div>
+                    </li>
+                        <li><a href="hizmetler.html">Hizmetler</a></li>
+                        <li><a href="sss.html">S.S.S.</a></li>
+                        <li><a href="iletisim.html">İletişim</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>İletişim</h4>
+                    <ul>
+                        <li><strong>Telefon:</strong> 0 543 336 77 89</li>
+                        <li><strong>E-Posta:</strong> bilgi@paronteknoloji.com</li>
+                        <li><strong>Adres:</strong> Akşemsettin Mah. Akşemsettin Cad. No:30 Fatih/İstanbul</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Paron Teknoloji ve Danışmanlık | Tüm Hakları Saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="assets/js/script.js"></script>
+    
+    <script>
+        // Form submission - İletişim sayfası için
+        const contactForm = document.getElementById('contactForm');
+        let isSubmitting = false;
+        let lastSubmissionTime = 0;
+        const SUBMISSION_COOLDOWN = 3000; // 3 saniye bekleme süresi
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', async function handleFormSubmit(e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const currentTime = Date.now();
+                
+                // Çift gönderim kontrolü - zaman bazlı
+                if (isSubmitting) {
+                    console.log('Form zaten gönderiliyor, tekrar gönderim engellendi');
+                    return false;
+                }
+
+                // Çok hızlı gönderim kontrolü
+                if (currentTime - lastSubmissionTime < SUBMISSION_COOLDOWN) {
+                    console.log('Çok hızlı gönderim engellendi, lütfen bekleyin');
+                    alert('Lütfen birkaç saniye bekleyip tekrar deneyin.');
+                    return false;
+                }
+
+                // Form validation
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const company = document.getElementById('company').value.trim();
+                const service = document.getElementById('service').value || 'genel';
+                const subject = document.getElementById('subject').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                if (!name || !email || !phone || !message) {
+                    alert('Lütfen zorunlu alanları doldurun.');
+                    return false;
+                }
+
+                // Email validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    alert('Lütfen geçerli bir e-posta adresi giriniz.');
+                    return false;
+                }
+
+                // Gönderim başladı
+                isSubmitting = true;
+                lastSubmissionTime = currentTime;
+
+                // Show loading state
+                const submitBtn = contactForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Gönderiliyor...';
+                submitBtn.disabled = true;
+                
+                // Tüm form elementlerini devre dışı bırak
+                const formElements = contactForm.querySelectorAll('input, select, textarea, button');
+                formElements.forEach(element => element.disabled = true);
+
+                try {
+                    // Send form data to backend
+                    const response = await fetch('/api/applications', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            name,
+                            email,
+                            phone,
+                            company,
+                            service: service || 'genel',
+                            subject,
+                            message
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        // Show success message
+                        alert('Mesajınız başarıyla gönderildi! Başvuru numaranız: ' + data.data.id + '\n\nEn kısa sürede size dönüş yapacağız.');
+                        
+                        // Reset form completely
+                        contactForm.reset();
+                        
+                        // Clear all input values manually
+                        document.getElementById('name').value = '';
+                        document.getElementById('email').value = '';
+                        document.getElementById('phone').value = '';
+                        document.getElementById('company').value = '';
+                        document.getElementById('service').value = '';
+                        document.getElementById('subject').value = '';
+                        document.getElementById('message').value = '';
+                        
+                        console.log('Form başarıyla gönderildi ve temizlendi');
+                    } else {
+                        // Error message
+                        alert('Mesaj gönderilirken hata oluştu: ' + (data.message || data.error));
+                        console.error('Form gönderim hatası:', data);
+                    }
+                } catch (error) {
+                    console.error('Form submission error:', error);
+                    alert('Bağlantı hatası. Lütfen tekrar deneyin.');
+                } finally {
+                    // Reset button state
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // Tüm form elementlerini tekrar aktif hale getir
+                    const formElements = contactForm.querySelectorAll('input, select, textarea, button');
+                    formElements.forEach(element => element.disabled = false);
+                    
+                    // Gönderim tamamlandı
+                    isSubmitting = false;
+                    
+                    console.log('Form submission completed, ready for next submission');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

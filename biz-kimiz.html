@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz Kimiz? - Paron Teknoloji</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="resimler/Paron-Logo-Guncel1-Photoroom.png">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="nav-logo">
+                    <img src="resimler/Paron-Logo-Guncel1-Photoroom.png" alt="Paron Teknoloji">
+                </a>
+
+                <ul class="nav-menu" id="navMenu">
+                    <li class="dropdown">
+                        <a href="hizmetler.html">Hizmetlerimiz <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="efatura.html">e-Fatura & e-Arşiv</a>
+                            <a href="eimza.html">e-İmza ve Mali Mühür</a>
+                            <a href="kep.html">KEP (Kayıtlı Elektronik Posta)</a>
+                            <a href="edefter.html">e-Defter ve Saklama</a>
+                            <a href="muhasebe.html">Muhasebe Çözümleri</a>
+                            <a href="yazilim.html">Yazılım Geliştirme</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" onclick="return false;">Hakkımızda <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="biz-kimiz.html">Biz Kimiz?</a>
+                            <a href="vizyon-misyon.html">Vizyon / Misyon</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="sss.html">S.S.S. <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="sss.html#efatura">e-Fatura & e-Arşiv</a>
+                            <a href="sss.html#eimza">e-İmza ve Mali Mühür</a>
+                            <a href="sss.html#kep">KEP İK</a>
+                            <a href="sss.html#edefter">e-Defter ve Saklama</a>
+                            <a href="sss.html#fatura-tasarimi">Fatura Tasarımı</a>
+                        </div>
+                    </li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                    <li><a href="https://app.gembilisim.com/auth/login" target="_blank" class="portal-btn">Portal Giriş <i class="fas fa-arrow-right"></i></a></li>
+                </ul>
+                <!-- Hamburger Menu Button -->
+                <button class="hamburger-btn" id="hamburgerBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div style="color: var(--primary-green); font-weight: bold; font-size: 1.2rem;">PARON</div>
+            <button class="mobile-menu-close" id="mobileClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="mobile-menu-links">
+            <div class="mobile-dropdown">
+                <button class="mobile-dropdown-toggle">
+                    Hizmetlerimiz <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="mobile-dropdown-content">
+                    <a href="efatura.html">e-Fatura & e-Arşiv</a>
+                    <a href="eimza.html">e-İmza ve Mali Mühür</a>
+                    <a href="kep.html">KEP (Kayıtlı Elektronik Posta)</a>
+                    <a href="edefter.html">e-Defter ve Saklama</a>
+                    <a href="muhasebe.html">Muhasebe Çözümleri</a>
+                    <a href="yazilim.html">Yazılım Geliştirme</a>
+                </div>
+            </div>
+
+            <div class="mobile-dropdown">
+                <button class="mobile-dropdown-toggle">
+                    Hakkımızda <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="mobile-dropdown-content">
+                    <a href="biz-kimiz.html">Biz Kimiz?</a>
+                    <a href="vizyon-misyon.html">Vizyon / Misyon</a>
+                </div>
+            </div>
+
+            <div class="mobile-dropdown">
+                <button class="mobile-dropdown-toggle">
+                    S.S.S. <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="mobile-dropdown-content">
+                    <a href="sss.html#efatura">e-Fatura & e-Arşiv</a>
+                    <a href="sss.html#eimza">e-İmza ve Mali Mühür</a>
+                    <a href="sss.html#kep">KEP İK</a>
+                    <a href="sss.html#edefter">e-Defter ve Saklama</a>
+                    <a href="sss.html#fatura-tasarimi">Fatura Tasarımı</a>
+                </div>
+            </div>
+
+            <a href="iletisim.html">İletişim</a>
+            <a href="https://app.gembilisim.com/auth/login" target="_blank"
+                style="background: var(--primary-green); color: white; margin: 10px 20px; text-align: center; border-radius: 8px;">Portal
+                Giriş</a>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="about-page-hero">
+        <div class="container">
+            <h1>Biz Kimiz?</h1>
+            <p>Paron Teknoloji Kimdir?</p>
+            <div class="breadcrumb">
+                <a href="index.html">Ana Sayfa</a> / <a href="hakkimizda.html">Hakkımızda</a> / Biz Kimiz?
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="about-page-content">
+        <div class="container">
+            <div class="about-text">
+                <h2>Paron Teknoloji Kimdir?</h2>
+                <p><strong>Paron Teknoloji</strong>, 2020 yılında İstanbul'da kurulmuş; KOBİ'lerden büyük ölçekli firmalara, profesyonellere ve farklı sektörlerden işletmelere dijital dönüşüm ve yazılım çözümleri sunan modern bir teknoloji firmasıdır.</p>
+                
+                <p>Uzman ekibimizle; e-Fatura, e-Arşiv, e-Defter, e-İmza, KEP gibi e-Belge uygulamalarında ve ERP entegrasyonları, özel yazılım geliştirme projelerinde işletmelere uçtan uca destek sağlıyoruz.</p>
+                
+                <p>Süreç ve operasyonlarınızı dijitalleştirmek, hızlandırmak ve yasal mevzuata uyumlu hale getirmek için hem ürün hem de danışmanlık hizmetleri sunarız. Müşteri memnuniyetini ve çözüm ortaklığını merkeze alır, teknolojiyle verimlilik ve güven kazandırırız.</p>
+                
+                <p>Amacımız, farklı sektörlerdeki işletmelerin ve profesyonellerin, dijital dönüşüm yolculuğunda en güçlü, güvenilir ve yenilikçi iş ortağı olmaktır.</p>
+            </div>
+            
+            <div class="about-sections">
+                <div class="about-section">
+                    <h3><i class="fas fa-cogs"></i> Teknik Çözümlerimiz</h3>
+                    <p>Paron Teknoloji olarak sadece teknik çözümler üretmekle kalmayıp, müşterilerimizin iş süreçlerine uyum sağlayan esnek ve sürdürülebilir yapılar kuruyoruz. Özellikle e-Fatura ve e-Arşiv çözümlerimizle dijitalleşme sürecine hızlı bir başlangıç yapabilir, aynı zamanda e-Defter ve e-İmza uygulamalarıyla mevzuat uyumunu güvence altına alabilirsiniz.</p>
+                </div>
+                
+                <div class="about-section">
+                    <h3><i class="fas fa-network-wired"></i> ERP Entegrasyonları</h3>
+                    <p>ERP sistemleriyle entegre çalışan özel yazılımlarımız, iş takibinizi hızlandırırken operasyonel hataları da minimuma indirir. Özellikle ERP entegrasyonu hizmetimiz sayesinde Logo, Mikro, SAP, Eta ve Netsis gibi sistemlerle uyumlu yapılar kurarak işletmenizin dijital altyapısını güçlendiriyoruz.</p>
+                </div>
+                
+                <div class="about-section">
+                    <h3><i class="fas fa-headset"></i> Uzaktan Destek</h3>
+                    <p>İstanbul merkezli firmamız, Türkiye'nin dört bir yanındaki müşterilerine uzaktan destek hizmetleri de sunmaktadır. Eğitimden kurulum sürecine kadar her adımda uzman kadromuzla yanınızdayız. Teknolojiyle büyümek isteyen tüm işletmeler için dijital çağın kapılarını aralıyoruz.</p>
+                </div>
+            </div>
+            
+            <div class="about-image">
+                <i class="fas fa-building"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Hizmetler</h4>
+                    <ul>
+                        <li><a href="efatura.html">e-Fatura</a></li>
+                        <li><a href="eimza.html">e-İmza</a></li>
+                        <li><a href="kep.html">Mali Mühür</a></li>
+                        <li><a href="edefter.html">e-Defter</a></li>
+                        <li><a href="muhasebe.html">e-SMM / e-MM</a></li>
+                        <li><a href="yazilim.html">KEP & Diğer Hizmetler</a></li>
+                        <li><a href="tasarim.html">Özel Fatura Tasarımı</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Hızlı Menü</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                        <li><a href="hizmetler.html">Hizmetler</a></li>
+                        <li><a href="sss.html">S.S.S.</a></li>
+                        <li><a href="iletisim.html">İletişim</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>İletişim</h4>
+                    <ul>
+                        <li><strong>Telefon:</strong> 0 543 336 77 89</li>
+                        <li><strong>E-Posta:</strong> bilgi@paronteknoloji.com</li>
+                        <li><strong>Adres:</strong> Akşemsettin Mah. Akşemsettin Cad. No:30 Fatih/İstanbul</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Paron Teknoloji ve Danışmanlık | Tüm Hakları Saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

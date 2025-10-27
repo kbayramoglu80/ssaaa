@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sıkça Sorulan Sorular - Paron Teknoloji</title>
+    <meta name="description" content="e-Fatura, e-İmza, KEP ve dijital dönüşüm hakkında en çok sorulan soruların cevapları.">
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .faq-container { max-width: 900px; margin: 0 auto; display: grid; gap: 16px; }
+        .faq-item { background: var(--light-gray); border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+        .faq-question { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--white); border: none; padding: 18px 24px; font-size: 1.05rem; font-weight: 600; color: var(--dark-gray); cursor: pointer; transition: background 0.2s ease; }
+        .faq-question:hover { background: #f1f5f9; }
+        .faq-answer { background: var(--white); color: var(--text-gray); padding: 0 24px; max-height: 0; overflow: hidden; transition: max-height 0.25s ease, padding 0.25s ease; }
+        .faq-item.open .faq-answer { padding: 16px 24px 20px; max-height: 1000px; }
+        .faq-item .fa-chevron-down { color: var(--text-gray); transition: transform 0.2s ease; }
+        .faq-item.open .fa-chevron-down { transform: rotate(180deg); }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="nav-logo">
+                    <img src="resimler/Paron-Logo-Guncel1-Photoroom.png" alt="Paron Teknoloji">
+                </a>
+
+                <ul class="nav-menu" id="navMenu">
+                    <li class="dropdown">
+                        <a href="hizmetler.html">Hizmetlerimiz <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="efatura.html">e-Fatura & e-Arşiv</a>
+                            <a href="eimza.html">e-İmza ve Mali Mühür</a>
+                            <a href="kep.html">KEP (Kayıtlı Elektronik Posta)</a>
+                            <a href="edefter.html">e-Defter ve Saklama</a>
+                            <a href="muhasebe.html">Muhasebe Çözümleri</a>
+                            <a href="yazilim.html">Yazılım Geliştirme</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" onclick="return false;">Hakkımızda <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="biz-kimiz.html">Biz Kimiz?</a>
+                            <a href="vizyon-misyon.html">Vizyon / Misyon</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="sss.html">S.S.S. <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="sss.html#efatura">e-Fatura & e-Arşiv</a>
+                            <a href="sss.html#eimza">e-İmza ve Mali Mühür</a>
+                            <a href="sss.html#kep">KEP İK</a>
+                            <a href="sss.html#edefter">e-Defter ve Saklama</a>
+                            <a href="sss.html#fatura-tasarimi">Fatura Tasarımı</a>
+                        </div>
+                    </li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                    <li><a href="https://app.gembilisim.com/auth/login" target="_blank" class="portal-btn">Portal Giriş <i class="fas fa-arrow-right"></i></a>
+                    </li>
+                </ul>
+
+                <!-- Hamburger Menu Button -->
+                <button class="hamburger-btn" id="hamburgerBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div style="color: var(--primary-green); font-weight: bold; font-size: 1.2rem;">PARON</div>
+            <button class="mobile-menu-close" id="mobileClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="mobile-menu-links">
+            <div class="mobile-dropdown">
+                <button class="mobile-dropdown-toggle">
+                    Hizmetlerimiz <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="mobile-dropdown-content">
+                    <a href="efatura.html">e-Fatura & e-Arşiv</a>
+                    <a href="eimza.html">e-İmza ve Mali Mühür</a>
+                    <a href="kep.html">KEP (Kayıtlı Elektronik Posta)</a>
+                    <a href="edefter.html">e-Defter ve Saklama</a>
+                    <a href="muhasebe.html">Muhasebe Çözümleri</a>
+                    <a href="yazilim.html">Yazılım Geliştirme</a>
+                </div>
+            </div>
+
+            <div class="mobile-dropdown">
+                <button class="mobile-dropdown-toggle">
+                    Hakkımızda <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="mobile-dropdown-content">
+                    <a href="biz-kimiz.html">Biz Kimiz?</a>
+                    <a href="vizyon-misyon.html">Vizyon / Misyon</a>
+                </div>
+            </div>
+
+            <div class="mobile-dropdown">
+                <button class="mobile-dropdown-toggle">
+                    S.S.S. <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="mobile-dropdown-content">
+                    <a href="sss.html#efatura">e-Fatura & e-Arşiv</a>
+                    <a href="sss.html#eimza">e-İmza ve Mali Mühür</a>
+                    <a href="sss.html#kep">KEP İK</a>
+                    <a href="sss.html#edefter">e-Defter ve Saklama</a>
+                    <a href="sss.html#fatura-tasarimi">Fatura Tasarımı</a>
+                </div>
+            </div>
+
+            <a href="iletisim.html">İletişim</a>
+            <a href="https://app.gembilisim.com/auth/login" target="_blank"
+                style="background: var(--primary-green); color: white; margin: 10px 20px; text-align: center; border-radius: 8px;">Portal
+                Giriş</a>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Sıkça Sorulan Sorular</h1>
+            <p>e-Dönüşüm sürecinizle ilgili merak ettikleriniz</p>
+            <div class="breadcrumb">
+                <a href="index.html">Ana Sayfa</a> / S.S.S.
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Consolidated FAQ (matches website list) -->
+    <section class="content-section alternate" id="sss-faq">
+        <div class="container">
+            <h2 class="section-title">Sıkça Sorulan Sorular</h2>
+            <div class="faq-container">
+                <div class="faq-item" id="efatura">
+                    <button class="faq-question"><span>e-Fatura ile e-Arşiv arasındaki fark nedir?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>e-Fatura, GİB sistemine kayıtlı mükellefler arasında elektronik ortamda gönderilir. e-Arşiv ise e-Fatura dışında kalan firmalara veya son kullanıcıya düzenlenir; GİB’e raporlanır, e-posta veya kağıt olarak iletilebilir.</p></div>
+                </div>
+                <div class="faq-item" id="eimza">
+                    <button class="faq-question"><span>Kimler e-Fatura/e-Arşiv sistemini kullanmak zorundadır?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>2025 yılı için yıllık brüt satış hasılatı 3 milyon TL ve üzeri olan firmalar e-Fatura'ya, e-Fatura kullanıcıları ise e-Arşiv'e geçmek zorundadır. Ayrıca e-ticaret yapan ve belirli ciroları aşan firmalar da kapsam dahilindedir.</p></div>
+                </div>
+                <div class="faq-item" id="kep">
+                    <button class="faq-question"><span>e-Fatura’ya geçtikten sonra kağıt fatura kesilebilir mi?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>Hayır. e-Fatura sistemine geçiş yaptıktan sonra kağıt fatura kesmek yasal olarak geçersizdir. Ancak e-Arşiv sisteminde hem elektronik hem de kağıt çıktılar kullanılabilir.</p></div>
+                </div>
+                <div class="faq-item" id="edefter">
+                    <button class="faq-question"><span>e-Arşiv faturada zaman damgası zorunlu mu?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>e-Arşiv faturada zaman damgası bulunur. Mali mühür isteğe bağlıdır. Ancak e-Faturada UBL-TR formatı zorunlu olup mali mühür kullanımı mecburidir.</p></div>
+                </div>
+                <div class="faq-item" id="fatura-tasarimi">
+                    <button class="faq-question"><span>e-İmza ile mali mühür arasındaki fark nedir?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>e-İmza kişilere özel olarak alınır ve bireysel işlemlerde kullanılır. Mali mühür ise tüzel kişiliklere verilir ve şirket adına yapılan işlemlerde kullanılır.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>e-İmza nerelerde kullanılır?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>e-İmza, resmi yazışmalarda, e-Devlet işlemlerinde, sözleşme imzalarında, SGK bildirimlerinde ve birçok dijital belge imzalama işlemlerinde kullanılır.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>e-Fatura/e-Defter işlemleri için hangisi yeterlidir?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>Gerçek kişiler için e-imza, tüzel kişiler için mali mühür kullanılması gerekir. e-Fatura ve e-Defter işlemleri buna göre yapılır.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>KEP adresi nedir ve ne işe yarar?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>KEP (Kayıtlı Elektronik Posta), e-posta üzerinden yapılan işlemlerin resmi ve yasal geçerlilik kazanmasını sağlayan bir sistemdir. Gönderi zamanını, içeriğini ve alıcısını kayıt altına alır.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>e-Bordro nedir?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>e-Bordro, çalışanlara ait maaş bordrolarının dijital olarak hazırlanıp imzalanması ve iletilmesidir. Hem zaman kazandırır hem yasal geçerlilik sağlar.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>e-Defter nedir ve kimler kullanmak zorundadır?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>e-Defter, yevmiye defteri ve defter-i kebir gibi defterlerin dijital ortamda hazırlanmasıdır. e-Fatura mükellefi olan ve belirli ciroyu aşan firmalar e-Defter’e geçmekle yükümlüdür.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>Hangi muhasebe programları ile entegre çalışıyorsunuz?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>Logo, Mikro, Netsis, Paraşüt gibi yaygın ön muhasebe yazılımlarıyla entegre çalışıyoruz. Gelir gider takibi, fatura entegrasyonu ve e-belge süreçlerini otomatikleştirebiliyoruz.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>Geçiş sürecinde eski veriler korunur mu?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>Evet, geçiş öncesinde tüm verileriniz yedeklenir. Yeni sistemle uyumlu şekilde aktarılır, veri kaybı yaşanmaz.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>Özel modül yazdırabilir miyiz?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>Evet. Mevcut sisteminize veya süreçlerinize özel işlevsellikte modül geliştiriyoruz. İsteğe bağlı API, kullanıcı panelleri ve otomasyonlar sunuyoruz.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>Teknik destek süreci nasıl işler?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>Proje sonrasında ister bakım anlaşması yaparak sürekli destek alabilir, isterseniz saatlik destek modeliyle ilerleyebilirsiniz.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>Hangi ERP sistemleriyle entegrasyon sağlıyorsunuz?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>Logo, SAP, Mikro, Netsis, Microsoft Dynamics gibi yaygın ERP sistemleriyle tam entegre çözümler sunuyoruz. Süreçlerinizi hızlandıracak otomasyon altyapısı sağlıyoruz.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>ERP sistemimizle entegrasyon süreci ne kadar sürer?</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>Projenin kapsamına göre genelde 3-10 iş günü arasında tamamlanır. Test, canlıya geçiş ve kullanıcı eğitimi adımları da dahildir.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="content-section alternate">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Sorunuz mu Var?</h2>
+                <p class="section-subtitle">Aradığınız soruyu bulamadıysanız, bize ulaşın</p>
+                <div class="mt-3">
+                    <a href="iletisim.html" class="btn btn-success" style="margin-right: 1rem;">İletişime Geç</a>
+                    <a href="https://wa.me/905433367789" class="btn btn-secondary" target="_blank">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Hizmetler</h4>
+                    <ul>
+                        <li><a href="efatura.html">e-Fatura</a></li>
+                        <li><a href="eimza.html">e-İmza</a></li>
+                        <li><a href="kep.html">KEP</a></li>
+                        <li><a href="edefter.html">e-Defter</a></li>
+                        <li><a href="muhasebe.html">Muhasebe Çözümleri</a></li>
+                        <li><a href="yazilim.html">Yazılım Geliştirme</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Hızlı Menü</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li class="dropdown">
+                        <a href="hakkimizda.html">Hakkımızda <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="biz-kimiz.html"><i class="fas fa-users"></i> Biz Kimiz?</a>
+                            <a href="vizyon-misyon.html"><i class="fas fa-eye"></i> Vizyon / Misyon</a>
+                            <a href="degerlerimiz.html"><i class="fas fa-heart"></i> Değerlerimiz</a>
+                        </div>
+                    </li>
+                        <li><a href="hizmetler.html">Hizmetler</a></li>
+                        <li><a href="sss.html">S.S.S.</a></li>
+                        <li><a href="iletisim.html">İletişim</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>İletişim</h4>
+                    <ul>
+                        <li><strong>Telefon:</strong> 0 543 336 77 89</li>
+                        <li><strong>E-Posta:</strong> bilgi@paronteknoloji.com</li>
+                        <li><strong>Adres:</strong> Akşemsettin Mah. Akşemsettin Cad. No:30 Fatih/İstanbul</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Paron Teknoloji ve Danışmanlık | Tüm Hakları Saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hizmetlerimiz - Paron Teknoloji</title>
+    <meta name="description" content="Dijital dönüşüm süreciniz için tüm çözümler tek noktada. e-Fatura, e-İmza, KEP, e-Defter ve daha fazlası.">
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="nav-logo">
+                    <img src="resimler/Paron-Logo-Guncel1-Photoroom.png" alt="Paron Teknoloji">
+                </a>
+
+                <ul class="nav-menu" id="navMenu">
+                    <li class="dropdown">
+                        <a href="hizmetler.html">Hizmetlerimiz <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="efatura.html">e-Fatura & e-Arşiv</a>
+                            <a href="eimza.html">e-İmza ve Mali Mühür</a>
+                            <a href="kep.html">KEP (Kayıtlı Elektronik Posta)</a>
+                            <a href="edefter.html">e-Defter ve Saklama</a>
+                            <a href="muhasebe.html">Muhasebe Çözümleri</a>
+                            <a href="yazilim.html">Yazılım Geliştirme</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" onclick="return false;">Hakkımızda <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="biz-kimiz.html">Biz Kimiz?</a>
+                            <a href="vizyon-misyon.html">Vizyon / Misyon</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="sss.html">S.S.S. <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="sss.html#efatura">e-Fatura & e-Arşiv</a>
+                            <a href="sss.html#eimza">e-İmza ve Mali Mühür</a>
+                            <a href="sss.html#kep">KEP İK</a>
+                            <a href="sss.html#edefter">e-Defter ve Saklama</a>
+                            <a href="sss.html#fatura-tasarimi">Fatura Tasarımı</a>
+                        </div>
+                    </li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                    <li><a href="https://app.gembilisim.com/auth/login" target="_blank" class="portal-btn">Portal Giriş <i class="fas fa-arrow-right"></i></a></li>
+                </ul>
+
+                <!-- Hamburger Menu Button -->
+                <button class="hamburger-btn" id="hamburgerBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div style="color: var(--primary-green); font-weight: bold; font-size: 1.2rem;">PARON</div>
+            <button class="mobile-menu-close" id="mobileClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="mobile-menu-links">
+            <div class="mobile-dropdown">
+                <button class="mobile-dropdown-toggle">
+                    Hizmetlerimiz <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="mobile-dropdown-content">
+                    <a href="efatura.html">e-Fatura & e-Arşiv</a>
+                    <a href="eimza.html">e-İmza ve Mali Mühür</a>
+                    <a href="kep.html">KEP (Kayıtlı Elektronik Posta)</a>
+                    <a href="edefter.html">e-Defter ve Saklama</a>
+                    <a href="muhasebe.html">Muhasebe Çözümleri</a>
+                    <a href="yazilim.html">Yazılım Geliştirme</a>
+                </div>
+            </div>
+
+            <div class="mobile-dropdown">
+                <button class="mobile-dropdown-toggle">
+                    Hakkımızda <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="mobile-dropdown-content">
+                    <a href="biz-kimiz.html">Biz Kimiz?</a>
+                    <a href="vizyon-misyon.html">Vizyon / Misyon</a>
+                </div>
+            </div>
+
+            <div class="mobile-dropdown">
+                <button class="mobile-dropdown-toggle">
+                    S.S.S. <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="mobile-dropdown-content">
+                    <a href="sss.html#efatura">e-Fatura & e-Arşiv</a>
+                    <a href="sss.html#eimza">e-İmza ve Mali Mühür</a>
+                    <a href="sss.html#kep">KEP İK</a>
+                    <a href="sss.html#edefter">e-Defter ve Saklama</a>
+                    <a href="sss.html#fatura-tasarimi">Fatura Tasarımı</a>
+                </div>
+            </div>
+
+            <a href="iletisim.html">İletişim</a>
+            <a href="https://app.gembilisim.com/auth/login" target="_blank"
+                style="background: var(--primary-green); color: white; margin: 10px 20px; text-align: center; border-radius: 8px;">Portal
+                Giriş</a>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Hizmetlerimiz</h1>
+            <p>Dijital dönüşüm süreciniz için tüm çözümler tek noktada</p>
+            <div class="breadcrumb">
+                <a href="index.html">Ana Sayfa</a> / Hizmetlerimiz
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="content-section">
+        <div class="container">
+            <h2 class="section-title">Dijital Dönüşüm Süreciniz İçin Tüm Çözümler Tek Noktada</h2>
+            <p class="section-subtitle">e-Belge'den yazılım entegrasyonuna kadar, tüm ihtiyaçlarınıza özel çözümler sunuyoruz.</p>
+            
+            <div class="service-grid">
+                <div class="service-card">
+                    <i class="fas fa-file-invoice"></i>
+                    <h3>e-Fatura & e-Belge</h3>
+                    <p>GİB uyumlu, hızlı ve güvenli faturalandırma çözümleri, özel fatura tasarımları</p>
+                    <a href="efatura.html" class="btn">Detayları İncele</a>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-signature"></i>
+                    <h3>e-İmza & Mali Mühür</h3>
+                    <p>Yasal geçerli imzalama sistemleri ve kimlik doğrulama</p>
+                    <a href="eimza.html" class="btn">Detayları İncele</a>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <h3>KEP & e-Bordro</h3>
+                    <p>Resmi bilgilendirme ve bordro işlemleri için dijital altyapı</p>
+                    <a href="kep.html" class="btn">Detayları İncele</a>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-book"></i>
+                    <h3>e-Defter & Saklama</h3>
+                    <p>GİB standartlarına uygun otomatik defter gönderimi</p>
+                    <a href="edefter.html" class="btn">Detayları İncele</a>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-calculator"></i>
+                    <h3>Muhasebe Çözümleri</h3>
+                    <p>ERP ve ön muhasebe sistemlerine entegrasyon desteği</p>
+                    <a href="#muhasebe" class="btn">Detayları İncele</a>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-code"></i>
+                    <h3>Yazılım Geliştirme</h3>
+                    <p>İhtiyacınıza özel web ve panel yazılımları geliştirme hizmeti</p>
+                    <a href="#yazilim" class="btn">Detayları İncele</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Process Steps -->
+    <section class="content-section">
+        <div class="container">
+            <h2 class="section-title">Hizmet Sürecimiz</h2>
+            <p class="section-subtitle">Size en uygun çözümü sunmak için izlediğimiz adımlar</p>
+            
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Analiz ve Danışmanlık</h4>
+                    <p>İhtiyaçlarınızı analiz eder, size en uygun çözümü belirleriz.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Başvuru ve Onay</h4>
+                    <p>Gerekli başvuruları yapar, yasal süreçleri tamamlarız.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Kurulum ve Entegrasyon</h4>
+                    <p>Sistemleri kurar, mevcut altyapınızla entegre ederiz.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>Eğitim ve Destek</h4>
+                    <p>Kullanıcı eğitimi verir, sürekli teknik destek sağlarız.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="content-section alternate">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Dijital Dönüşüme Hemen Başlayın</h2>
+                <p class="section-subtitle">Uzman ekibimizle iletişime geçin, size özel çözümü birlikte belirleyelim</p>
+                <div class="mt-3">
+                    <a href="iletisim.html" class="btn btn-success" style="margin-right: 1rem;">İletişime Geç</a>
+                    <a href="https://wa.me/905433367789" class="btn btn-secondary" target="_blank">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Hizmetler</h4>
+                    <ul>
+                        <li><a href="efatura.html">e-Fatura</a></li>
+                        <li><a href="eimza.html">e-İmza</a></li>
+                        <li><a href="kep.html">KEP</a></li>
+                        <li><a href="edefter.html">e-Defter</a></li>
+                        <li><a href="muhasebe.html">Muhasebe Çözümleri</a></li>
+                        <li><a href="yazilim.html">Yazılım Geliştirme</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Hızlı Menü</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li class="dropdown">
+                        <a href="hakkimizda.html">Hakkımızda <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="biz-kimiz.html"><i class="fas fa-users"></i> Biz Kimiz?</a>
+                            <a href="vizyon-misyon.html"><i class="fas fa-eye"></i> Vizyon / Misyon</a>
+                            <a href="degerlerimiz.html"><i class="fas fa-heart"></i> Değerlerimiz</a>
+                        </div>
+                    </li>
+                        <li><a href="hizmetler.html">Hizmetler</a></li>
+                        <li><a href="sss.html">S.S.S.</a></li>
+                        <li><a href="iletisim.html">İletişim</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>İletişim</h4>
+                    <ul>
+                        <li><strong>Telefon:</strong> 0 543 336 77 89</li>
+                        <li><strong>E-Posta:</strong> bilgi@paronteknoloji.com</li>
+                        <li><strong>Adres:</strong> Akşemsettin Mah. Akşemsettin Cad. No:30 Fatih/İstanbul</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Paron Teknoloji ve Danışmanlık | Tüm Hakları Saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

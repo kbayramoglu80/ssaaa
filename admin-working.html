@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Paron Teknoloji</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            color: #334155;
+        }
+
+        .header {
+            background: #1e293b;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #b91c1c;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status.contacted {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status.completed {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f8fafc;
+        }
+
+        .login-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-card h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #1e293b;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #2563eb;
+        }
+
+        .error-message {
+            color: #dc2626;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Login Form -->
+    <div id="loginContainer" class="login-container">
+        <div class="login-card">
+            <h2><i class="fas fa-shield-alt"></i> Admin Paneli</h2>
+            <p style="text-align: center; color: #64748b; margin-bottom: 2rem;">Güvenli erişim için şifrenizi giriniz</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-key"></i> Admin Şifresi
+                    </label>
+                    <input type="password" id="password" placeholder="Admin şifresini giriniz..." required>
+                </div>
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Panele Giriş Yap
+                </button>
+                <div id="loginError" class="error-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="hidden">
+        <header class="header">
+            <h1><i class="fas fa-tachometer-alt"></i> Admin Panel - Başvuru Yönetimi</h1>
+            <button id="logoutBtn" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Çıkış
+            </button>
+        </header>
+
+        <div class="container">
+            <!-- Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="totalApplications">0</h3>
+                    <p>Toplam Başvuru</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="pendingApplications">0</h3>
+                    <p>Bekleyen</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="contactedApplications">0</h3>
+                    <p>İletişim Kuruldu</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="completedApplications">0</h3>
+                    <p>Tamamlandı</p>
+                </div>
+            </div>
+
+            <!-- Applications Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ad Soyad</th>
+                            <th>E-posta</th>
+                            <th>Telefon</th>
+                            <th>Şirket</th>
+                            <th>Hizmet</th>
+                            <th>Durum</th>
+                            <th>Tarih</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicationsTable">
+                        <!-- Applications will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let applications = [];
+
+        // API functions
+        const api = {
+            async request(url, options = {}) {
+                const headers = {
+                    'Content-Type': 'application/json',
+                    ...options.headers
+                };
+
+                const response = await fetch(url, {
+                    ...options,
+                    headers,
+                    credentials: 'include'
+                });
+
+                if (response.status === 401) {
+                    showLogin();
+                    return null;
+                }
+
+                return response.json();
+            },
+
+            async login(username, password) {
+                return this.request('/auth/login', {
+                    method: 'POST',
+                    body: JSON.stringify({ username, password })
+                });
+            },
+
+            async logout() {
+                return this.request('/auth/logout', {
+                    method: 'POST'
+                });
+            },
+
+            async getApplications() {
+                return this.request('/api/applications');
+            },
+
+            async getStats() {
+                return this.request('/api/stats/applications');
+            }
+        };
+
+        // UI functions
+        function showLogin() {
+            document.getElementById('loginContainer').classList.remove('hidden');
+            document.getElementById('adminPanel').classList.add('hidden');
+        }
+
+        function showAdmin() {
+            document.getElementById('loginContainer').classList.add('hidden');
+            document.getElementById('adminPanel').classList.remove('hidden');
+            loadApplications();
+            loadStats();
+        }
+
+        async function loadApplications() {
+            try {
+                const response = await api.getApplications();
+                if (!response || !response.success) return;
+
+                applications = response.data || [];
+                renderApplications();
+            } catch (error) {
+                console.error('Başvurular yüklenirken hata:', error);
+            }
+        }
+
+        async function loadStats() {
+            try {
+                const response = await api.getStats();
+                if (!response || !response.success) return;
+
+                const stats = response.data;
+                document.getElementById('totalApplications').textContent = stats.total || 0;
+                document.getElementById('pendingApplications').textContent = stats.byStatus.pending || 0;
+                document.getElementById('contactedApplications').textContent = stats.byStatus.contacted || 0;
+                document.getElementById('completedApplications').textContent = stats.byStatus.completed || 0;
+            } catch (error) {
+                console.error('İstatistikler yüklenirken hata:', error);
+            }
+        }
+
+        function renderApplications() {
+            const tbody = document.getElementById('applicationsTable');
+            tbody.innerHTML = '';
+
+            applications.forEach(app => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${app.name || '-'}</td>
+                    <td>${app.email || '-'}</td>
+                    <td>${app.phone || '-'}</td>
+                    <td>${app.company || '-'}</td>
+                    <td>${app.service || '-'}</td>
+                    <td><span class="status ${app.status}">${getStatusText(app.status)}</span></td>
+                    <td>${new Date(app.createdAt).toLocaleDateString('tr-TR')}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function getStatusText(status) {
+            const statusMap = {
+                'pending': 'Bekleyen',
+                'contacted': 'İletişim Kuruldu',
+                'completed': 'Tamamlandı'
+            };
+            return statusMap[status] || status;
+        }
+
+        // Event listeners
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('loginError');
+
+            try {
+                const response = await api.login('admin', password);
+                if (response && response.success) {
+                    showAdmin();
+                    errorDiv.textContent = '';
+                } else {
+                    errorDiv.textContent = 'Geçersiz şifre. Lütfen tekrar deneyin.';
+                }
+            } catch (error) {
+                errorDiv.textContent = 'Bağlantı hatası. Lütfen tekrar deneyin.';
+                console.error('Login error:', error);
+            }
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            try {
+                await api.logout();
+                showLogin();
+            } catch (error) {
+                console.error('Çıkış hatası:', error);
+                showLogin();
+            }
+        });
+
+        // Initialize
+        showLogin();
+    </script>
+</body>
+
+</html>

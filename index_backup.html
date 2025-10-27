@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paron Teknoloji - e-Fatura, e-İmza, Mali Mühür ve Dijital Dönüşüm Çözümleri</title>
+    <meta name="description" content="Paron Teknoloji olarak e-Fatura, e-İmza, Mali Mühür, KEP ve dijital dönüşüm alanlarında %100 GİB uyumlu çözümler sunuyoruz. Güvenli, hızlı ve profesyonel hizmet.">
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-green: #22c55e;
+            --primary-green-light: #4ade80;
+            --primary-green-dark: #16a34a;
+            --dark-gray: #1e293b;
+            --light-gray: #f8fafc;
+            --text-gray: #64748b;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: transform 0.3s ease-in-out;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header.hidden {
+            transform: translateY(-100%);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            gap: 2rem;
+        }
+
+        /* Independent Logo - Hidden since we have navbar logo */
+        .independent-logo {
+            display: none;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            height: 88px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-logo:hover img {
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-menu li a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu li a:hover {
+            color: var(--primary-green);
+        }
+
+        .nav-menu li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--primary-green);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu li a:hover::after {
+            width: 100%;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--white);
+            min-width: 280px;
+            box-shadow: var(--shadow-lg);
+            border-radius: 12px;
+            padding: 1.5rem 0;
+            z-index: 1000;
+            border: 1px solid #e2e8f0;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            color: var(--dark-gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-content a:hover {
+            background: var(--light-gray);
+            color: var(--primary-green);
+            padding-left: 2rem;
+        }
+
+        .portal-btn {
+            background: #2563eb;
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .portal-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: var(--primary-green);
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: white;
+            transition: all 0.3s ease;
+            padding: 0.5rem;
+            border-radius: 8px;
+            position: relative;
+            z-index: 10002;
+            width: 50px;
+            height: 50px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Show mobile menu button on mobile */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex !important;
+            }
+        }
+
+        .mobile-menu-btn:hover {
+            background: var(--primary-green-dark);
+            transform: scale(1.05);
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Mobile Menu Close Button */
+        .mobile-menu-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--white);
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+            transition: all 0.3s ease;
+            padding: 0.75rem;
+            border-radius: 50%;
+            z-index: 10001;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-close:hover {
+            background: var(--primary-green);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, 
+                rgba(34, 197, 94, 0.05) 0%, 
+                rgba(34, 197, 94, 0.1) 100%
+            );
+            color: var(--dark-gray);
+            padding: 180px 0 80px;
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('resimler/ChatGPT-Image-18-Haz-2025-09_49_16 (1).webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            min-height: 400px;
+        }
+
+        .hero-left {
+            text-align: left;
+            max-width: 500px;
+        }
+
+        .hero-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            color: var(--dark-gray);
+        }
+
+        .hero h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            color: var(--primary-green);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            color: var(--text-gray);
+            max-width: 500px;
+            font-weight: 500;
+        }
+
+        .hero-features {
+            margin: 1.5rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 0;
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .hero-feature:hover {
+            color: var(--primary-green);
+            transform: translateX(5px);
+        }
+
+        .hero-feature i {
+            color: var(--primary-green);
+            font-size: 1rem;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1.2rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .cta-btn:hover::before {
+            left: 100%;
+        }
+
+        .cta-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .cta-btn:hover i {
+            transform: translateX(3px);
+        }
+
+        .cta-btn.primary {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-dark) 100%);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+        }
+
+        .cta-btn.primary:hover {
+            background: linear-gradient(135deg, var(--primary-green-dark) 0%, #15803d 100%);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(34, 197, 94, 0.4);
+        }
+
+        .cta-btn.secondary {
+            background: transparent;
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+            position: relative;
+        }
+
+        .cta-btn.secondary::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--primary-green);
+            transition: width 0.4s ease;
+            z-index: -1;
+        }
+
+        .cta-btn.secondary:hover {
+            color: var(--white);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(34, 197, 94, 0.3);
+        }
+
+        .cta-btn.secondary:hover::after {
+            width: 100%;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-image:hover {
+            transform: translateY(-5px);
+        }
+
+        .hero-illustration {
+            width: 100%;
+            text-align: center;
+        }
+
+
+
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background: var(--light-gray);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-green-light);
+        }
+
+        .service-card i {
+            font-size: 3.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover i {
+            transform: scale(1.1);
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+        }
+
+        .service-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        /* Why Choose Us Section */
+        .why-choose {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2.5rem;
+            background: var(--white);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(34, 197, 94, 0.08);
+            border-color: var(--primary-green-light);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h4 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+        }
+
+        .feature-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background: var(--light-gray);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            margin-bottom: 2rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .about-sections {
+            margin-top: 2rem;
+        }
+
+        .about-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--light-gray);
+            border-radius: 12px;
+        }
+
+        .about-section h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        .about-section p {
+            font-size: 1rem;
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .about-image {
+            text-align: center;
+            position: relative;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, var(--primary-green-light), var(--primary-green));
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .about-image i {
+            font-size: 12rem;
+            color: var(--primary-green);
+            opacity: 0.8;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .about-image img {
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Contact Form Section */
+        .contact-form-section {
+            padding: 100px 0;
+            background: var(--primary-green);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .contact-form-section h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .contact-form-section p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: rgba(255,255,255,0.95);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-green-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(34, 197, 94, 0.3);
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: #25d366;
+            color: var(--white);
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            background: #20c55a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 80px 0 30px;
+        }
+
+        /* FAQ (Accordion) */
+        .faq {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .faq-list {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            gap: 16px;
+        }
+
+        .faq-item {
+            background: var(--light-gray);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            background: var(--white);
+            border: none;
+            padding: 18px 24px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .faq-question:hover {
+            background: #f1f5f9;
+        }
+
+        .faq-icon {
+            color: var(--text-gray);
+            transition: transform 0.2s ease;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            background: var(--white);
+            color: var(--text-gray);
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.25s ease, padding 0.25s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            padding: 16px 24px 20px;
+            max-height: 1000px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--primary-green-light);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--white);
+            padding-left: 0.5rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            padding-top: 2rem;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content, .transformation-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .transformation-image {
+                order: -1;
+                margin-bottom: 2rem;
+            }
+            
+            .digital-image {
+                max-width: 80%;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+            
+            .hero-left {
+                text-align: center;
+                max-width: 100%;
+            }
+            
+            .hero-right {
+                order: -1;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.4rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+                max-width: 100%;
+            }
+            
+            .hero-features {
+                align-items: center;
+                gap: 0.6rem;
+            }
+            
+            .hero-feature {
+                padding: 0.6rem 0;
+                font-size: 1rem;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .hero-logo-img {
+                width: 80px;
+                height: 80px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .digital-image {
+                max-width: 100%;
+            }
+            
+            .transformation-text h3 {
+                font-size: 1.8rem;
+            }
+            
+            .nav-container {
+                justify-content: space-between;
+            }
+
+            /* Mobile Menu Button - Show on mobile */
+            .mobile-menu-btn {
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                background: var(--primary-green) !important;
+                color: white !important;
+                border-radius: 8px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            /* Mobile Menu - Hide desktop menu */
+            .nav-menu {
+                display: none;
+            }
+
+        /* Mobile Menu - Show when active */
+        .nav-menu.active {
+            display: flex !important;
+            position: fixed !important;
+            top: 0 !important;
+            right: 0 !important;
+            width: 300px !important;
+            height: 100vh !important;
+            background: white !important;
+            flex-direction: column !important;
+            padding: 80px 0 0 0 !important;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.2) !important;
+            z-index: 10001 !important;
+            overflow-y: auto !important;
+            transform: translateX(0);
+            transition: transform 0.3s ease-in-out;
+        }
+
+            /* Mobile Menu Links */
+            .nav-menu li {
+                margin: 0;
+                border-bottom: 1px solid #f1f5f9;
+            }
+
+            .nav-menu li:last-child {
+                border-bottom: none;
+            }
+
+            .nav-menu li a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 1.2rem 2rem;
+                color: var(--dark-gray);
+                text-decoration: none;
+                font-weight: 500;
+                font-size: 1rem;
+                transition: all 0.3s ease;
+                border-left: 3px solid transparent;
+                text-align: center;
+                gap: 0.5rem;
+            }
+
+            .nav-menu li a:hover {
+                background: rgba(34, 197, 94, 0.05);
+                color: var(--primary-green);
+                border-left-color: var(--primary-green);
+                padding-left: 2.5rem;
+            }
+
+            /* Mobile Dropdown */
+            .nav-menu .dropdown-content {
+                display: none;
+                background: var(--light-gray);
+                border-top: 1px solid #e2e8f0;
+            }
+
+            .nav-menu .dropdown.active .dropdown-content {
+                display: block;
+            }
+
+            .nav-menu .dropdown-content a {
+                padding: 1rem 2rem;
+                font-size: 0.9rem;
+                color: var(--text-gray);
+                border-left: none;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .nav-menu .dropdown-content a:hover {
+                background: rgba(34, 197, 94, 0.08);
+                color: var(--primary-green);
+            }
+
+            /* Portal Button in Mobile */
+            .nav-menu .portal-btn {
+                margin: 1rem 2rem;
+                justify-content: center;
+                background: var(--primary-green);
+                color: var(--white);
+                border-radius: 8px;
+                font-weight: 600;
+                text-align: center;
+            }
+
+            .mobile-menu-btn {
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .nav-logo img {
+                height: 106px;
+            }
+
+            .hero {
+                min-height: 70vh;
+                padding: 200px 0 80px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                text-align: center;
+                min-height: 300px;
+            }
+
+            .hero-left {
+                text-align: center;
+                order: 1;
+            }
+
+            .hero-right {
+                order: 2;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+                line-height: 1.2;
+            }
+
+            .hero h2 {
+                font-size: 1.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+                max-width: 100%;
+            }
+
+            .hero-features {
+                align-items: center;
+                gap: 0.5rem;
+                margin: 1rem 0;
+            }
+
+            .hero-feature {
+                padding: 0.5rem 0;
+                font-size: 0.9rem;
+            }
+
+            .hero-feature i {
+                width: 16px;
+                height: 16px;
+                font-size: 0.8rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+                gap: 0.8rem;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-btn {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .hero-logo-img {
+                width: 70px;
+                height: 70px;
+            }
+
+            .feature-icon {
+                width: 55px;
+                height: 55px;
+            }
+
+            .feature-icon i {
+                font-size: 1.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                min-height: 60vh;
+                padding: 180px 0 60px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero h2 {
+                font-size: 1.1rem;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+            }
+
+            .hero-feature {
+                padding: 0.4rem 0;
+                font-size: 0.85rem;
+            }
+
+            .hero-feature i {
+                width: 14px;
+                height: 14px;
+                font-size: 0.7rem;
+            }
+
+            .cta-btn {
+                padding: 0.9rem 1.8rem;
+                font-size: 0.95rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .feature-card {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .features-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-green);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .scroll-top:hover {
+            background: var(--primary-green-dark);
+            transform: translateY(-3px);
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <!-- Independent Logo -->
+    <a href="#" class="independent-logo">
+        <img src="resimler/Paron-Logo-Guncel1-Photoroom.png" alt="Paron Teknoloji">
+    </a>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="nav-logo">
+                    <img src="resimler/Paron-Logo-Guncel1-Photoroom.png" alt="Paron Teknoloji">
+                </a>
+
+                <ul class="nav-menu" id="navMenu">
+                    <li class="dropdown">
+                        <a href="hizmetler.html">Hizmetlerimiz <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="efatura.html">e-Fatura & e-Arşiv</a>
+                            <a href="eimza.html">e-İmza ve Mali Mühür</a>
+                            <a href="kep.html">KEP (Kayıtlı Elektronik Posta)</a>
+                            <a href="edefter.html">e-Defter ve Saklama</a>
+                            <a href="muhasebe.html">Muhasebe Çözümleri</a>
+                            <a href="yazilim.html">Yazılım Geliştirme</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="hakkimizda.html">Hakkımızda <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="biz-kimiz.html">Biz Kimiz?</a>
+                            <a href="vizyon-misyon.html">Vizyon / Misyon</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="sss.html">S.S.S. <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="sss.html#efatura">e-Fatura & e-Arşiv</a>
+                            <a href="sss.html#eimza">e-İmza ve Mali Mühür</a>
+                            <a href="sss.html#kep">KEP İK</a>
+                            <a href="sss.html#edefter">e-Defter ve Saklama</a>
+                            <a href="sss.html#fatura-tasarimi">Fatura Tasarımı</a>
+                        </div>
+                    </li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                    <li><a href="https://app.gembilisim.com/auth/login" target="_blank" class="portal-btn">Portal Giriş <i class="fas fa-arrow-right"></i></a></li>
+                </ul>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="ana-sayfa">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-left">
+                    <h2>Dijital Dönüşümde Uzman Partner</h2>
+                    <h1>e-Fatura, e-İmza & KEP Çözümleri</h1>
+                    <p>GİB uyumlu, güvenli ve profesyonel dijital dönüşüm hizmetleriyle işletmenizi geleceğe taşıyın.</p>
+                    
+                    <div class="hero-features">
+                        <div class="hero-feature">
+                            <i class="fas fa-check"></i>
+                            <span>GİB Uyumlu Sistemler</span>
+                        </div>
+                        <div class="hero-feature">
+                            <i class="fas fa-check"></i>
+                            <span>7/24 Destek</span>
+                        </div>
+                        <div class="hero-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Hızlı Kurulum</span>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-buttons">
+                        <a href="#basvuru" class="cta-btn primary">
+                            <i class="fas fa-arrow-right"></i>
+                            Başvuru Yap
+                        </a>
+                        <a href="#hizmetler" class="cta-btn secondary">
+                            <i class="fas fa-info-circle"></i>
+                            Detaylar
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hero-right">
+                    <div class="hero-illustration">
+                        <img src="resimler/ChatGPT-Image-18-Haz-2025-09_49_16 (1).webp" alt="Dijital Dönüşüm" class="hero-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Services Section -->
+    <section class="services" id="hizmetler">
+        <div class="container">
+            <h2 class="section-title">Dijital Dönüşüm Süreciniz İçin Tüm Çözümler Tek Noktada</h2>
+            <p class="section-subtitle">e-Belge'den yazılım entegrasyonuna kadar, tüm ihtiyaçlarınıza özel çözümler sunuyoruz.</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-file-invoice"></i>
+                    <h3>e-Fatura & e-Belge</h3>
+                    <p>GİB uyumlu, hızlı ve güvenli faturalandırma çözümleri, özel fatura tasarımları</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-signature"></i>
+                    <h3>e-İmza & Mali Mühür</h3>
+                    <p>Yasal geçerli imzalama sistemleri ve kimlik doğrulama</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <h3>KEP & e-Bordro</h3>
+                    <p>Resmi bilgilendirme ve bordro işlemleri için dijital altyapı</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-book"></i>
+                    <h3>e-Defter & Saklama</h3>
+                    <p>GİB standartlarına uygun otomatik defter gönderimi</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-calculator"></i>
+                    <h3>Muhasebe Çözümleri</h3>
+                    <p>ERP ve ön muhasebe sistemlerine entegrasyon desteği</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-code"></i>
+                    <h3>Yazılım Geliştirme</h3>
+                    <p>İhtiyacınıza özel web ve panel yazılımları geliştirme hizmeti</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose">
+        <div class="container">
+            <h2 class="section-title">Neden Paron Teknoloji?</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h4>Uzman Kadro & Hızlı Destek</h4>
+                    <p>Sürecin her adımında danışabileceğiniz gerçek uzmanlar</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Tam Uyumlu Dijital Sistemler</h4>
+                    <p>GİB ile tam entegre ve yasal geçerli dijital çözümler</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-cog"></i>
+                    <h4>Kuruma Özel Yaklaşım</h4>
+                    <p>Hazır paketler yerine size özel analiz, kurulum ve destek süreci</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-clock"></i>
+                    <h4>7/24 Destek İmkanı</h4>
+                    <p>Teknik veya süreç desteği için her zaman ulaşılabilir bir ekip</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="hakkimizda">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Hakkımızda</h2>
+                    <p><strong>Paron Teknoloji</strong>; dijital dönüşüm alanında e-Fatura, e-İmza, Mali Mühür, KEP ve yazılım çözümleri sunan yenilikçi bir teknoloji firmasıdır.</p>
+                    <p>Müşteri odaklı yaklaşımı ve çözüm ortaklarıyla birlikte, Türkiye genelinde firmalara dijitalleşme süreçlerinde danışmanlık ve teknik destek sağlamaktadır.</p>
+                    <p>Sadece hizmet sunmuyor, süreç boyunca ve süreç sonrasında da sizinle birlikte yürüyoruz.</p>
+                    
+                </div>
+                <div class="about-image">
+                    <img src="resimler/image.png" alt="Paron Teknoloji - Hakkımızda">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-form-section" id="basvuru">
+        <div class="container">
+            <h2>e-Fatura ve Dijital İmza Dünyasına<br>Tek Tıkla Adım Atın!</h2>
+            <p>Yasal geçerli dijital çözümlerle başvurunuzu hemen tamamlayın.<br>e-Fatura, e-İmza, Mali Mühür ve daha fazlası tek noktada!</p>
+            
+            <form class="contact-form" id="contactForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Ad Soyad *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">E-posta *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Telefon *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="company">Şirket Adı</label>
+                        <input type="text" id="company" name="company">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="service">İlgilendiğiniz Hizmet</label>
+                    <select id="service" name="service">
+                        <option value="">Seçiniz...</option>
+                        <option value="e-fatura">e-Fatura & e-Arşiv</option>
+                        <option value="e-imza">e-İmza & Mali Mühür</option>
+                        <option value="kep">KEP (Kayıtlı Elektronik Posta)</option>
+                        <option value="e-defter">e-Defter & Saklama</option>
+                        <option value="muhasebe">Muhasebe & ERP Entegrasyonu</option>
+                        <option value="yazilim">Özel Yazılım Geliştirme</option>
+                        <option value="tumu">Tüm Hizmetler</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Mesajınız</label>
+                    <textarea id="message" name="message" placeholder="Proje detaylarınızı ve özel gereksinimlerinizi belirtebilirsiniz..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    Başvurumu Gönder
+                </button>
+                
+                <a href="https://wa.me/905433367789" class="whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    📲 WhatsApp'tan Yaz
+                </a>
+            </form>
+        </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section class="faq" id="sss">
+        <div class="container">
+            <h2 class="section-title">Sıkça Sorulan Sorular</h2>
+            <p class="section-subtitle">e-Dönüşüm sürecinizle ilgili en çok merak edilen soruları sizin için derledik.</p>
+            <div class="faq-list" id="faqList">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>e-Fatura nedir ve kimler kullanmak zorundadır?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>e-Fatura, kâğıt fatura yerine dijital ortamda düzenlenen ve Gelir İdaresi Başkanlığı tarafından yasal olarak kabul edilen bir belgedir. 2024 yılı brüt satış hasılatı 3 milyon TL ve üzeri olan firmalar, 1 Temmuz 2025 itibarıyla e-Fatura’ya geçmek zorundadır.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>e-Fatura başvurusu nasıl yapılır, hangi adımlar izlenmelidir?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Başvuru için e-İmza veya mali mühür alınır. GİB üzerinden başvuru formu doldurulur ve entegratör firma ile sistem kurulumu yapılarak kullanıma başlanır. Tüm süreç 1-2 iş günü içinde tamamlanabilir.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>e-Fatura iptali nasıl yapılır, karşı taraf onaylamazsa ne olur?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>GİB İptal Portalı üzerinden iptal talebi oluşturulur. Alıcı 7 gün içinde onaylamazsa, kanıtlayıcı belgelerle işlem muhasebeleştirilmelidir.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>e-İmza ile mali mühür farkı nedir?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>e-İmza bireysel kullanım içindir; mali mühür tüzel kişilikler için gereklidir. Şirketler mali mühür, şahıs işletmeleri e-İmza ile başvuru yapar.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>KEP nedir ve ne işe yarar?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>KEP (Kayıtlı Elektronik Posta), e-posta gönderiminin yasal geçerliliğini sağlayan sistemdir. Tebligat, sözleşme ve bordro gibi resmi işlemler için kullanılır.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>e-Defter nedir, kimler için zorunludur?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>e-Defter, Yevmiye ve Kebir defterlerinin dijital ortamda hazırlanması ve GİB’e gönderilmesini sağlayan sistemdir. e-Fatura’ya geçen firmalar için zorunlu olabilir.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>e-Dönüşüm sistemlerine geçiş zor mu?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Belgeler hazırlandıktan sonra geçiş genellikle 1-2 iş günü içinde tamamlanır. Profesyonel destekle süreç hızlı ve sorunsuz ilerler.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Hizmetler</h4>
+                    <ul>
+                        <li><a href="efatura.html">e-Fatura</a></li>
+                        <li><a href="eimza.html">e-İmza</a></li>
+                        <li><a href="kep.html">Mali Mühür</a></li>
+                        <li><a href="edefter.html">e-Defter</a></li>
+                        <li><a href="muhasebe.html">e-SMM / e-MM</a></li>
+                        <li><a href="yazilim.html">KEP & Diğer Hizmetler</a></li>
+                        <li><a href="fatura-tasarim.html">Özel Fatura Tasarımı</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Hızlı Menü</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li class="dropdown">
+                        <a href="hakkimizda.html">Hakkımızda <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="biz-kimiz.html"><i class="fas fa-users"></i> Biz Kimiz?</a>
+                            <a href="vizyon-misyon.html"><i class="fas fa-eye"></i> Vizyon / Misyon</a>
+                            <a href="degerlerimiz.html"><i class="fas fa-heart"></i> Değerlerimiz</a>
+                        </div>
+                    </li>
+                        <li><a href="hizmetler.html">Hizmetler</a></li>
+                        <li><a href="sss.html">S.S.S.</a></li>
+                        <li><a href="iletisim.html">İletişim</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>İletişim</h4>
+                    <ul>
+                        <li><strong>Telefon:</strong> 0 543 336 77 89</li>
+                        <li><strong>E-Posta:</strong> bilgi@paronteknoloji.com</li>
+                        <li><strong>Adres:</strong> Hamidiye Mah. Gonca Sok. No:4 Kağıthane/İstanbul</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Paron Teknoloji ve Danışmanlık | Tüm Hakları Saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Simple Mobile Menu
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navMenu = document.getElementById('navMenu');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+
+            if (!mobileMenuBtn || !navMenu || !mobileMenuOverlay) {
+                console.error('Mobile menu elements not found!');
+                return;
+            }
+
+            let isMenuOpen = false;
+
+            function toggleMobileMenu() {
+                if (isMenuOpen) {
+                    // Close menu
+                    navMenu.classList.remove('show');
+                    setTimeout(() => {
+                        navMenu.classList.remove('active');
+                        mobileMenuOverlay.classList.remove('active');
+                        document.body.style.overflow = '';
+                    }, 300);
+                    isMenuOpen = false;
+                } else {
+                    // Open menu
+                    navMenu.classList.add('active');
+                    mobileMenuOverlay.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                    setTimeout(() => {
+                        navMenu.classList.add('show');
+                    }, 10);
+                    isMenuOpen = true;
+                }
+            }
+
+            // Mobile menu button click
+            mobileMenuBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('Mobile menu button clicked!');
+                alert('Mobile menu button clicked!');
+                toggleMobileMenu();
+            });
+
+            // Overlay click to close
+            mobileMenuOverlay.addEventListener('click', function(e) {
+                e.preventDefault();
+                toggleMobileMenu();
+            });
+
+            // Close on escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && isMenuOpen) {
+                    toggleMobileMenu();
+                }
+            });
+
+            // Close on window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768 && isMenuOpen) {
+                    toggleMobileMenu();
+                }
+            });
+
+            // Close menu when clicking on links
+            navMenu.querySelectorAll('a').forEach(link => {
+                if (!link.querySelector('i.fa-chevron-down')) {
+                    link.addEventListener('click', function() {
+                        setTimeout(() => {
+                            if (isMenuOpen) {
+                                toggleMobileMenu();
+                            }
+                        }, 100);
+                    });
+                }
+            });
+
+            // Handle dropdown toggles
+            navMenu.querySelectorAll('.dropdown > a').forEach(dropdownToggle => {
+                dropdownToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const dropdown = this.parentElement;
+                    const isActive = dropdown.classList.contains('active');
+                    
+                    // Close all other dropdowns
+                    navMenu.querySelectorAll('.dropdown').forEach(otherDropdown => {
+                        if (otherDropdown !== dropdown) {
+                            otherDropdown.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current dropdown
+                    if (isActive) {
+                        dropdown.classList.remove('active');
+                    } else {
+                        dropdown.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar hide/show on scroll
+        let lastScrollTop = 0;
+        const header = document.querySelector('.header');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                // Scrolling down
+                header.classList.add('hidden');
+            } else {
+                // Scrolling up
+                header.classList.remove('hidden');
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Form validation
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                const company = document.getElementById('company').value;
+                const service = document.getElementById('service').value;
+                const message = document.getElementById('message').value;
+                
+                if (!name || !email || !phone) {
+                    alert('Lütfen zorunlu alanları doldurun.');
+                    return;
+                }
+                
+                // Show loading state
+                const submitBtn = contactForm.querySelector('.submit-btn');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Gönderiliyor...';
+                submitBtn.disabled = true;
+                
+                try {
+                    // Send form data to backend
+                    const response = await fetch('/api/applications', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            name,
+                            email,
+                            phone,
+                            company,
+                            service,
+                            message
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        // Show success message
+                        alert('Başvurunuz başarıyla gönderildi! Başvuru numaranız: ' + data.data.id + '\n\nEn kısa sürede size dönüş yapacağız.');
+                        contactForm.reset();
+                    } else {
+                        alert('Başvuru gönderilirken hata oluştu: ' + (data.message || data.error));
+                    }
+                } catch (error) {
+                    console.error('Form submission error:', error);
+                    alert('Bağlantı hatası. Lütfen tekrar deneyin.');
+                } finally {
+                    // Reset button state
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+
+        // Add fade-in animation to elements when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all service cards and feature cards
+        document.querySelectorAll('.service-card, .feature-card, .hero-feature').forEach(el => {
+            observer.observe(el);
+        });
+
+        // FAQ accordion toggle
+        const faqList = document.getElementById('faqList');
+        if (faqList) {
+            faqList.addEventListener('click', (e) => {
+                const button = e.target.closest('.faq-question');
+                if (!button) return;
+                const item = button.parentElement;
+                const isOpen = item.classList.contains('open');
+
+                // Close any open item
+                faqList.querySelectorAll('.faq-item.open').forEach(openItem => {
+                    if (openItem !== item) {
+                        openItem.classList.remove('open');
+                    }
+                });
+
+                if (isOpen) {
+                    item.classList.remove('open');
+                } else {
+                    item.classList.add('open');
+                }
+            });
+        }
+    </script>
+    
+    <!-- Common JavaScript -->
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
